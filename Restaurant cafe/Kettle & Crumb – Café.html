@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Kettle &amp; Crumb – Café</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap"
+    />
+    <style>
+      :root {
+        --bg: #f3f5ef;
+        --ink: #14211d;
+        --green: #0f3d33;
+        --gold: #f4b43a;
+        --sage: #cfdccb;
+        --card: #fff;
+        --mute: #4c5d57;
+        --d: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+        --b: "DM Sans", system-ui, sans-serif;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0c1a16;
+          --ink: #eef3ec;
+          --card: #13251f;
+          --sage: #24403a;
+          --mute: #a7b8b1;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0c1a16;
+        --ink: #eef3ec;
+        --card: #13251f;
+        --sage: #24403a;
+        --mute: #a7b8b1;
+        color-scheme: dark;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 17px/1.6 var(--b);
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+      }
+      .logo {
+        font: 800 22px var(--d);
+        letter-spacing: -0.02em;
+        text-decoration: none;
+      }
+      nav a {
+        margin-left: 20px;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 32px;
+        align-items: center;
+        padding: 36px 0 64px;
+      }
+      h1 {
+        font: 800 clamp(40px, 7vw, 76px)/0.98 var(--d);
+        letter-spacing: -0.035em;
+        margin: 0 0 18px;
+      }
+      .hero p {
+        max-width: 46ch;
+        color: var(--mute);
+        margin: 0 0 26px;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--gold);
+        color: #14211d;
+        font-weight: 500;
+        padding: 14px 24px;
+        border-radius: 999px;
+        text-decoration: none;
+        border: 0;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .btn:hover {
+        filter: brightness(1.06);
+      }
+      .btn.alt {
+        background: transparent;
+        border: 2px solid currentColor;
+        margin-left: 8px;
+      }
+      .board {
+        background: var(--green);
+        color: #f3f5ef;
+        border-radius: 18px;
+        padding: 26px 26px 20px;
+        border: 8px solid #7a5a35;
+        transform: rotate(1.2deg);
+      }
+      .board h2 {
+        font: 800 26px var(--d);
+        margin: 0 0 4px;
+        color: var(--gold);
+      }
+      .board small {
+        opacity: 0.75;
+      }
+      .board ul {
+        list-style: none;
+        margin: 16px 0 0;
+        padding: 0;
+      }
+      .board li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 0;
+        border-top: 1px dashed rgba(255, 255, 255, 0.3);
+      }
+      section {
+        padding: 56px 0;
+      }
+      h2.t {
+        font: 800 clamp(30px, 4.5vw, 46px)/1.05 var(--d);
+        letter-spacing: -0.03em;
+        margin: 0 0 22px;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      .tab {
+        font: 500 15px var(--b);
+        padding: 9px 18px;
+        border-radius: 999px;
+        border: 2px solid var(--green);
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .tab[aria-selected="true"] {
+        background: var(--green);
+        color: #f3f5ef;
+      }
+      @media (prefers-color-scheme: dark) {
+        .tab {
+          border-color: var(--sage);
+        }
+        .tab[aria-selected="true"] {
+          background: var(--gold);
+          color: #14211d;
+          border-color: var(--gold);
+        }
+      }
+      .items {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 16px;
+      }
+      .item {
+        background: var(--card);
+        border-radius: 14px;
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .item .r {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font: 800 19px var(--d);
+      }
+      .item p {
+        margin: 0;
+        color: var(--mute);
+        font-size: 15px;
+      }
+      .tag {
+        align-self: flex-start;
+        background: var(--sage);
+        color: var(--ink);
+        font-size: 13px;
+        padding: 2px 10px;
+        border-radius: 999px;
+      }
+      .info {
+        background: var(--green);
+        color: #f3f5ef;
+      }
+      .info .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 32px;
+      }
+      .info h3 {
+        font: 800 22px var(--d);
+        margin: 0 0 10px;
+        color: var(--gold);
+      }
+      .info table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      .info td {
+        padding: 5px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      .info td:last-child {
+        text-align: right;
+      }
+      form {
+        display: grid;
+        gap: 10px;
+        max-width: 460px;
+      }
+      input,
+      select {
+        font: inherit;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 2px solid var(--sage);
+        background: var(--card);
+        color: var(--ink);
+      }
+      #ok {
+        min-height: 1.5em;
+        font-weight: 500;
+      }
+      .gal {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 150px;
+        gap: 12px;
+      }
+      .gal figure {
+        margin: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--sage);
+        display: flex;
+        align-items: flex-end;
+        padding: 12px;
+        font: 800 16px var(--d);
+        position: relative;
+      }
+      .gal figure:nth-child(1),
+      .gal figure:nth-child(4) {
+        grid-row: span 2;
+      }
+      .gal img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .map {
+        grid-column: 1/-1;
+      }
+      .map iframe {
+        width: 100%;
+        height: 280px;
+        border: 0;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .map a {
+        display: inline-block;
+        margin-top: 8px;
+        color: var(--gold);
+      }
+      @media (max-width: 760px) {
+        .gal {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      footer {
+        padding: 28px 0;
+        color: var(--mute);
+        font-size: 14px;
+      }
+      @media (max-width: 760px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .board {
+          transform: none;
+        }
+        nav a:not(.btn) {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .board {
+          animation: drop 0.7s ease-out;
+        }
+        @keyframes drop {
+          from {
+            opacity: 0;
+            transform: translateY(-16px) rotate(-2deg);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="logo" href="#top" id="n1">Kettle &amp; Crumb</a>
+        <nav>
+          <a href="#menu">Menu</a><a href="#visit">Visit</a
+          ><a href="#book">Book a table</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <div class="hero">
+          <div>
+            <h1>Slow coffee. Fresh bakes. Sit a while.</h1>
+            <p>
+              Single-origin filter coffee, bread out of the oven by 8 a.m., and
+              a corner table with your name on it.
+            </p>
+            <a class="btn" href="#book">Book a table</a
+            ><a class="btn alt" id="wa" href="#">Order on WhatsApp</a>
+          </div>
+          <aside class="board" aria-label="Today’s specials">
+            <h2>Today’s board</h2>
+            <small>Gone when it’s gone</small>
+            <ul id="specials"></ul>
+          </aside>
+        </div>
+      </main>
+
+      <section id="menu">
+        <h2 class="t">Menu</h2>
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="items" id="items" role="tabpanel"></div>
+      </section>
+    </div>
+
+    <div class="wrap">
+      <section id="gallery">
+        <h2 class="t">Inside the café</h2>
+        <div class="gal" id="gal"></div>
+      </section>
+    </div>
+
+    <section class="info" id="visit">
+      <div class="wrap grid">
+        <div>
+          <h3>Find us</h3>
+          <p id="addr"></p>
+          <p><a id="tel" href="#"></a></p>
+        </div>
+        <div class="map">
+          <iframe id="map" title="Map" loading="lazy"></iframe
+          ><a id="maplink" target="_blank" rel="noopener"
+            >Open in Google Maps</a
+          >
+        </div>
+        <div>
+          <h3>Opening hours</h3>
+          <table id="hours"></table>
+        </div>
+        <div id="book">
+          <h3>Book a table</h3>
+          <form id="f">
+            <input
+              name="n"
+              placeholder="Your name"
+              required
+              aria-label="Your name"
+            />
+            <input name="d" type="date" required aria-label="Date" />
+            <select name="g" aria-label="Guests">
+              <option>2 guests</option>
+              <option>3 guests</option>
+              <option>4 guests</option>
+              <option>5–8 guests</option>
+            </select>
+            <button class="btn" type="submit">Request booking</button>
+            <div id="ok" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <footer>
+        © <span id="yr"></span> <span id="n2"></span>. Demo site template.
+      </footer>
+    </div>
+
+    <script>
+      // ===== EDIT THIS BLOCK PER CLIENT =====
+      var C = {
+        name: "Kettle & Crumb",
+        gallery: [], // add image URLs or paths: ["img/1.jpg","img/2.jpg",...]
+        mapQuery: "Civil Lines, Nagpur", // search text for the map pin
+        phone: "919000000000", // country code + number, no +
+        address: "12 Civil Lines, Nagpur 440001",
+        hours: [
+          ["Mon–Fri", "8:00 am – 10:00 pm"],
+          ["Sat–Sun", "8:00 am – 11:30 pm"],
+        ],
+        specials: [
+          ["Cardamom cold brew", "₹180"],
+          ["Almond croissant", "₹150"],
+          ["Masala omelette toast", "₹220"],
+        ],
+        menu: {
+          "Coffee & Chai": [
+            [
+              "Filter coffee",
+              "Slow-dripped, medium roast, served black or with milk.",
+              "₹140",
+              "House favourite",
+            ],
+            ["Flat white", "Double shot, silky steamed milk.", "₹190", ""],
+            ["Kadak chai", "Assam leaf, ginger, a little cardamom.", "₹90", ""],
+            [
+              "Iced Americano",
+              "Over ice, with a lemon wedge if you like.",
+              "₹160",
+              "",
+            ],
+          ],
+          Breakfast: [
+            [
+              "Masala omelette toast",
+              "Three eggs, green chilli, buttered sourdough.",
+              "₹220",
+              "Veg option",
+            ],
+            [
+              "Poha bowl",
+              "Peanuts, sev, lemon, fresh coriander.",
+              "₹130",
+              "Veg",
+            ],
+            [
+              "Avocado sourdough",
+              "Smashed avocado, chilli flakes, poached egg.",
+              "₹290",
+              "",
+            ],
+          ],
+          Bakes: [
+            [
+              "Almond croissant",
+              "Baked every morning, gone by noon.",
+              "₹150",
+              "Baked daily",
+            ],
+            [
+              "Banana walnut loaf",
+              "Thick slice, warm, with butter.",
+              "₹120",
+              "Veg",
+            ],
+            [
+              "Chocolate brownie",
+              "Dense, not too sweet, sea salt on top.",
+              "₹140",
+              "Veg",
+            ],
+          ],
+          Lunch: [
+            [
+              "Paneer tikka sandwich",
+              "Grilled, mint chutney, pickled onion.",
+              "₹260",
+              "Veg",
+            ],
+            [
+              "Chicken pesto pasta",
+              "Penne, basil pesto, parmesan.",
+              "₹340",
+              "",
+            ],
+            [
+              "Garden salad",
+              "Seasonal greens, seeds, lemon dressing.",
+              "₹230",
+              "Vegan",
+            ],
+          ],
+        },
+      };
+      // ======================================
+      var $ = function (i) {
+        return document.getElementById(i);
+      };
+      document.title = C.name + " – Café";
+      $("n1").textContent = $("n2").textContent = C.name;
+      $("yr").textContent = new Date().getFullYear();
+      $("addr").textContent = C.address;
+      $("tel").textContent = "+" + C.phone;
+      $("tel").href = "tel:+" + C.phone;
+      $("wa").href =
+        "https://wa.me/" +
+        C.phone +
+        "?text=" +
+        encodeURIComponent("Hi! I’d like to order from " + C.name + ".");
+      $("wa").target = "_blank";
+      $("wa").rel = "noopener";
+      C.specials.forEach(function (s) {
+        var l = document.createElement("li");
+        l.innerHTML = "<span></span><strong></strong>";
+        l.children[0].textContent = s[0];
+        l.children[1].textContent = s[1];
+        $("specials").appendChild(l);
+      });
+      C.hours.forEach(function (h) {
+        var r = document.createElement("tr");
+        r.innerHTML = "<td></td><td></td>";
+        r.children[0].textContent = h[0];
+        r.children[1].textContent = h[1];
+        $("hours").appendChild(r);
+      });
+      var cats = Object.keys(C.menu);
+      function show(c) {
+        [].forEach.call($("tabs").children, function (t) {
+          t.setAttribute("aria-selected", t.textContent === c);
+        });
+        $("items").innerHTML = "";
+        C.menu[c].forEach(function (m) {
+          var d = document.createElement("div");
+          d.className = "item";
+          d.innerHTML =
+            '<div class="r"><span></span><span></span></div><p></p>' +
+            (m[3] ? '<span class="tag"></span>' : "");
+          d.querySelector(".r").children[0].textContent = m[0];
+          d.querySelector(".r").children[1].textContent = m[2];
+          d.querySelector("p").textContent = m[1];
+          if (m[3]) d.querySelector(".tag").textContent = m[3];
+          $("items").appendChild(d);
+        });
+      }
+      cats.forEach(function (c) {
+        var b = document.createElement("button");
+        b.className = "tab";
+        b.type = "button";
+        b.setAttribute("role", "tab");
+        b.textContent = c;
+        b.onclick = function () {
+          show(c);
+        };
+        $("tabs").appendChild(b);
+      });
+      show(cats[0]);
+      var labels = [
+        "Morning bakes",
+        "Pour-over bar",
+        "Corner table",
+        "Brunch plate",
+        "Latte art",
+        "The patio",
+      ];
+      labels.forEach(function (l, i) {
+        var f = document.createElement("figure");
+        if (C.gallery[i]) {
+          var im = document.createElement("img");
+          im.src = C.gallery[i];
+          im.alt = l;
+          im.loading = "lazy";
+          f.appendChild(im);
+        } else f.textContent = l;
+        $("gal").appendChild(f);
+      });
+      var q = encodeURIComponent(C.mapQuery);
+      $("map").src = "https://maps.google.com/maps?q=" + q + "&output=embed";
+      $("maplink").href =
+        "https://www.google.com/maps/search/?api=1&query=" + q;
+      $("f").onsubmit = function (e) {
+        e.preventDefault();
+        var f = e.target;
+        var msg =
+          "Hi, I’d like to book a table at " +
+          C.name +
+          ". Name: " +
+          f.n.value +
+          ", date: " +
+          f.d.value +
+          ", " +
+          f.g.value +
+          ".";
+        $("ok").textContent = "Opening WhatsApp to confirm…";
+        window.open(
+          "https://wa.me/" + C.phone + "?text=" + encodeURIComponent(msg),
+          "_blank",
+          "noopener",
+        );
+      };
+    </script>
+  </body>
+</html>

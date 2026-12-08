@@ -1,0 +1,32 @@
+{
+  "name": "Kettle & Crumb",
+  "phone": "919000000000",
+  "address": "12 Civil Lines, Nagpur 440001",
+  "mapQuery": "Civil Lines, Nagpur",
+  "gallery": [],
+  "hours": [["Mon–Fri", "8:00 am – 10:00 pm"], ["Sat–Sun", "8:00 am – 11:30 pm"]],
+  "specials": [["Cardamom cold brew", "₹180"], ["Almond croissant", "₹150"], ["Masala omelette toast", "₹220"]],
+  "menu": {
+    "Coffee & Chai": [
+      ["Filter coffee", "Slow-dripped, medium roast, served black or with milk.", "₹140", "House favourite"],
+      ["Flat white", "Double shot, silky steamed milk.", "₹190", ""],
+      ["Kadak chai", "Assam leaf, ginger, a little cardamom.", "₹90", ""],
+      ["Iced Americano", "Over ice, with a lemon wedge if you like.", "₹160", ""]
+    ],
+    "Breakfast": [
+      ["Masala omelette toast", "Three eggs, green chilli, buttered sourdough.", "₹220", "Veg option"],
+      ["Poha bowl", "Peanuts, sev, lemon, fresh coriander.", "₹130", "Veg"],
+      ["Avocado sourdough", "Smashed avocado, chilli flakes, poached egg.", "₹290", ""]
+    ],
+    "Bakes": [
+      ["Almond croissant", "Baked every morning, gone by noon.", "₹150", "Baked daily"],
+      ["Banana walnut loaf", "Thick slice, warm, with butter.", "₹120", "Veg"],
+      ["Chocolate brownie", "Dense, not too sweet, sea salt on top.", "₹140", "Veg"]
+    ],
+    "Lunch": [
+      ["Paneer tikka sandwich", "Grilled, mint chutney, pickled onion.", "₹260", "Veg"],
+      ["Chicken pesto pasta", "Penne, basil pesto, parmesan.", "₹340", ""],
+      ["Garden salad", "Seasonal greens, seeds, lemon dressing.", "₹230", "Vegan"]
+    ]
+  }
+}
